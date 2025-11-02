@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LBP Kart & Character Creator</title>
+  <style>
+    body { font-family: sans-serif; background: #f0f0f0; padding: 20px; }
+    .creator { display: flex; gap: 40px; }
+    .section { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px #ccc; }
+    h2 { margin-top: 0; }
+    select, input[type="color"] { margin-bottom: 10px; display: block; }
+    .preview { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>LittleBigPlanet Karting Creator</h1>
+  <div class="creator">
+    <div class="section">
+      <h2>Character</h2>
+      <label>Name: <input type="text" id="charName"></label>
+      <label>Outfit:
+        <select id="charOutfit">
+          <option>Classic Sackboy</option>
+          <option>Robot</option>
+          <option>Pirate</option>
+          <option>Astronaut</option>
+        </select>
+      </label>
+      <label>Skin Color: <input type="color" id="charColor" value="#d2b48c"></label>
+    </div>
+
+    <div class="section">
+      <h2>Kart</h2>
+      <label>Model:
+        <select id="kartModel">
+          <option>Speedster</option>
+          <option>Monster Truck</option>
+          <option>Hover Kart</option>
+          <option>Retro Racer</option>
+        </select>
+      </label>
+      <label>Paint Color: <input type="color" id="kartColor" value="#ff0000"></label>
+      <label>Wheels:
+        <select id="wheelType">
+          <option>Standard</option>
+          <option>Spiked</option>
+          <option>Glow</option>
+          <option>Wooden</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="preview section">
+    <h2>Preview</h2>
+    <p id="previewText">Customize your character and kart to see the preview here.</p>
+    <button onclick="generatePreview()">Generate Preview</button>
+  </div>
+
+  <script>
+    function generatePreview() {
+      const name = document.getElementById('charName').value || 'Unnamed Sackboy';
+      const outfit = document.getElementById('charOutfit').value;
+      const skin = document.getElementById('charColor').value;
+      const model = document.getElementById('kartModel').value;
+      const paint = document.getElementById('kartColor').value;
+      const wheels = document.getElementById('wheelType').value;
+
+      document.getElementById('previewText').innerHTML = `
+        <strong>Character:</strong> ${name} <br>
+        Outfit: ${outfit} <br>
+        Skin Color: <span style="background:${skin}; padding:2px 10px;"></span><br><br>
+        <strong>Kart:</strong> ${model} <br>
+        Paint Color: <span style="background:${paint}; padding:2px 10px;"></span><br>
+        Wheels: ${wheels}
+      `;
+    }
+  </script>
+</body>
+</html>
